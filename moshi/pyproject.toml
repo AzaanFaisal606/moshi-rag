@@ -1,5 +1,5 @@
 [project]
-name = "moshi"
+name = "moshi-rag"
 requires-python = ">= 3.10,<3.15"
 description = "MoshiRAG"
 dependencies = [
@@ -30,7 +30,6 @@ maintainers = [
     {name="Chung-Ming Chien", email="cmchien@ttic.edu"},
 ]
 license = {text = "MIT"}
-readme = "../README.md"
 version = "0.2.13"
 
 [project.scripts]
@@ -41,6 +40,10 @@ moshi-inference = "moshi.run_inference:main"
 moshi-wav-batch = "moshi.run_inference_wav_batch:main"
 moshi-tts = "moshi.run_tts:main"
 
+
+[tool.hatch.build.targets.wheel]
+# The distribution is moshi-rag; the import package is still `moshi`.
+packages = ["moshi"]
 
 [build-system]
 requires = ["hatchling"]
